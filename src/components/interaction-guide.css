@@ -1,0 +1,82 @@
+.interaction-guide-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.interaction-guide {
+  min-width: 116px;
+  padding: 6px 10px 4px;
+  color: rgba(245, 252, 255, 0.96);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(210, 246, 255, 0.5), 0 0 18px rgba(41, 167, 229, 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  outline: none;
+  opacity: 1;
+  transition: opacity 360ms ease, transform 360ms ease;
+}
+
+.interaction-guide__floating {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  animation: interaction-guide-float 1.85s ease-in-out infinite;
+}
+
+.interaction-guide__text {
+  white-space: nowrap;
+}
+
+.interaction-guide__arrow {
+  margin-top: 5px;
+  color: #8bdcff;
+  font-size: 22px;
+  line-height: 0.8;
+  text-shadow: 0 0 8px rgba(41, 167, 229, 0.65);
+  animation: interaction-guide-arrow 1.85s ease-in-out infinite;
+}
+
+.interaction-guide.is-hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(225, 250, 255, 0.72), 0 0 22px rgba(41, 167, 229, 0.38);
+}
+
+.interaction-guide.is-leaving {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+@keyframes interaction-guide-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes interaction-guide-arrow {
+  0%, 100% { transform: translateY(0); opacity: 0.82; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
+.room-scene.is-loading .interaction-guide-layer {
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .interaction-guide {
+    min-width: 108px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interaction-guide__floating,
+  .interaction-guide__arrow {
+    animation: none;
+  }
+}
