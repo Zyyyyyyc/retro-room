@@ -18,7 +18,7 @@ const CRT_MOUSE_URL = "/models/crt_computer.glb";
 const BOOKS_URL = "/models/books.glb";
 const FILES_URL = "/models/files.glb";
 const BOOK_URL = "/models/book.glb";
-const GLASS_URL = "/models/glass.glb";
+const GLASS_URL = "/models/glass-texture-optimized.glb";
 // The flower and image assets are named in reverse in the source folder.
 const FLOWER_URL = "/models/image.glb";
 const EXTRA_MODEL_URL = "/models/flower.glb";
