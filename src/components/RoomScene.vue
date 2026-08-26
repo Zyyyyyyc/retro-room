@@ -1450,8 +1450,8 @@ function drawBootScreen() {
   }
   ctx.fillStyle = "#d9f8ff";
   ctx.font = "bold 22px monospace";
-  ctx.fillText("要继续启动系统吗？", 34, 174);
-  const options = ["继续启动", "取消启动"];
+  ctx.fillText("要打开个人简历吗？", 34, 174);
+  const options = ["打开个人简历", "返回房间"];
   options.forEach((label, index) => {
     const y = 228 + index * 42;
     ctx.fillStyle = !screenConfirmed && screenSelection === index
@@ -1468,7 +1468,7 @@ function drawBootScreen() {
     ctx.fillStyle = "#ffb45a";
     ctx.font = "16px monospace";
     ctx.fillText(
-      screenSelection === 0 ? "BOOTING..." : "SYSTEM HALTED",
+      screenSelection === 0 ? "OPENING RESUME..." : "RETURNING...",
       34,
       318
     );
@@ -1708,6 +1708,11 @@ function createCrtScreenOverlay(crtRoot: THREE.Object3D) {
       event.preventDefault();
       screenConfirmed = true;
       drawBootScreen();
+      if (screenSelection === 0) {
+        window.location.href = "https://resume.cuppulse.com";
+      } else {
+        startScreenShutdown();
+      }
     } else if (event.code === "Escape") {
       event.preventDefault();
       startScreenShutdown();
