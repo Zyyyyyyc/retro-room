@@ -1418,8 +1418,9 @@ function drawBootScreen() {
   const bootText = "RETRO SYSTEM // BOOT SEQUENCE";
   const statusText = "MEMORY CHECK ........ OK";
   const linkText = "DISPLAY LINK ........ READY";
+  const resumeText = "RESUME LINK ........ READY";
   const visible = Math.floor(
-    (bootText.length + statusText.length + linkText.length) *
+    (bootText.length + statusText.length + linkText.length + resumeText.length) *
       screenContentVisibility
   );
   ctx.fillText(bootText.slice(0, Math.min(visible, bootText.length)), 34, 42);
@@ -1443,21 +1444,27 @@ function drawBootScreen() {
     34,
     98
   );
-  if (visible < linkStart + linkText.length) {
+  const resumeStart = linkStart + linkText.length;
+  ctx.fillText(
+    resumeText.slice(
+      0,
+      Math.max(0, Math.min(visible - resumeStart, resumeText.length))
+    ),
+    34,
+    120
+  );
+  if (visible < resumeStart + resumeText.length) {
     ctx.globalAlpha = 1;
     screenTexture.needsUpdate = true;
     return;
   }
-  ctx.fillStyle = "#d9f8ff";
-  ctx.font = "bold 22px monospace";
-  ctx.fillText("要打开个人简历吗？", 34, 174);
   const options = ["打开个人简历", "返回房间"];
   options.forEach((label, index) => {
-    const y = 228 + index * 42;
+    const y = 178 + index * 28;
     ctx.fillStyle = !screenConfirmed && screenSelection === index
       ? "#ffffff"
       : "#b9efff";
-    ctx.font = "18px monospace";
+    ctx.font = "14px monospace";
     ctx.fillText(
       `${!screenConfirmed && screenSelection === index ? ">" : " "} ${label}`,
       34,
